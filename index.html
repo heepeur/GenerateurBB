@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de Formulaires BBCode</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="floating-element" style="--delay: 0s; --duration: 20s;"></div>
+        <div class="floating-element" style="--delay: -7s; --duration: 25s;"></div>
+        <div class="floating-element" style="--delay: -14s; --duration: 30s;"></div>
+    </div>
+    
+    <div class="container">
+        <header class="header">
+            <h1>Générateur de Formulaires BBCode</h1>
+            <p class="subtitle">Créez et gérez vos templates BBCode facilement</p>
+        </header>
+
+        <!-- Onglets -->
+        <div class="tabs">
+            <button class="tab-button active" data-tab="editor">
+                <span class="tab-icon">✏️</span>
+                <span>Éditeur</span>
+            </button>
+            <button class="tab-button" data-tab="saved">
+                <span class="tab-icon">💾</span>
+                <span>Sauvegardes</span>
+            </button>
+        </div>
+
+        <!-- Contenu des onglets -->
+        <div id="editor" class="tab-content active">
+            <div class="section-card">
+                <h2>
+                    <span class="section-number">1</span>
+                    Saisir votre template BBCode
+                </h2>
+                <p class="section-description">Utilisez des accolades pour les champs à remplir, ex: <code>{nom}</code>, <code>{age}</code>.</p>
+                <textarea id="bbcode-template" placeholder="Exemple:
+Bonjour {nom},
+Vous avez {age} ans.
+Cordialement, {signature}"></textarea>
+
+                <div class="template-title-group">
+                    <label for="template-title">Titre du template</label>
+                    <input type="text" id="template-title" placeholder="Ex: Lettre de motivation">
+                </div>
+
+                <div class="actions">
+                    <button id="generate-form" class="btn btn-primary">
+                        <span class="btn-icon">🔧</span>
+                        Générer le formulaire
+                    </button>
+                    <button id="save-template" class="btn btn-secondary">
+                        <span class="btn-icon">💾</span>
+                        Sauvegarder le template
+                    </button>
+                </div>
+            </div>
+
+            <div class="section-card" id="form-section" style="display: none;">
+                <h2>
+                    <span class="section-number">2</span>
+                    Formulaire généré
+                </h2>
+                <div id="generated-form" class="generated-form"></div>
+
+                <div class="actions">
+                    <button id="preview-bbcode" class="btn btn-accent">
+                        <span class="btn-icon">👁️</span>
+                        Prévisualiser le BBCode
+                    </button>
+                    <button id="copy-bbcode" class="btn btn-success">
+                        <span class="btn-icon">📋</span>
+                        Copier le BBCode
+                    </button>
+                </div>
+            </div>
+
+            <div class="section-card" id="result-section" style="display: none;">
+                <h2>
+                    <span class="section-number">3</span>
+                    Résultat final
+                </h2>
+                <div id="bbcode-result" class="bbcode-result"></div>
+            </div>
+        </div>
+
+        <div id="saved" class="tab-content">
+            <div class="section-card">
+                <h2>
+                    <span class="section-number">📚</span>
+                    Templates sauvegardés
+                </h2>
+                <div id="saved-templates" class="saved-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
